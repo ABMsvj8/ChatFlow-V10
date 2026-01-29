@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatFlow AI - ManyChat's Biggest Threat</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25%); }
+        }
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+        const { useState } = React;
+
+        function ChatFlowApp() {
+            const [currentView, setCurrentView] = useState('landing');
+            const [activeTab, setActiveTab] = useState('scripted');
+
+            if (currentView === 'landing') {
+                return (
+                    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+                        {/* Navigation */}
+                        <nav className="border-b border-slate-700/50 backdrop-blur-sm bg-slate-900/50 sticky top-0 z-50">
+                            <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-8 h-8 bg-blue-400 rounded"></div>
+                                    <span className="text-2xl font-bold">ChatFlow AI</span>
+                                </div>
+                                <div className="flex gap-6 items-center">
+                                    <a href="#features" className="hover:text-blue-400 transition">Features</a>
+                                    <a href="#pricing" className="hover:text-blue-400 transition">Pricing</a>
+                                    <button onClick={() => setCurrentView('builder')} className="bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded-lg font-semibold transition">
+                                        Get Started
+                                    </button>
+                                </div>
+                            </div>
+                        </nav>
+
+                        {/* Hero Section */}
+                        <section className="max-w-7xl mx-auto px-6 py-20 text-center">
+                            <div className="inline-block bg-red-500/10 border border-red-500/30 rounded-full px-4 py-2 mb-6">
+                                <span className="text-red-400 font-semibold">ManyChat's Biggest Threat</span>
+                            </div>
+                            
+                            <h1 className="text-6xl font-bold mb-6 leading-tight">
+                                Stop Using <span className="text-red-400">Robotic Chatbots</span>.<br />
+                                Start Using <span className="text-blue-400">Conversational AI Agents</span>.
+                            </h1>
+                            
+                            <p className="text-xl text-slate-300 mb-10 max-w-3xl mx-auto">
+                                ChatFlow AI replaces rigid, script-based chatbots with intelligent AI agents that understand intent, 
+                                hold natural conversations, and actually close deals—just like a real human team member.
+                            </p>
+                            
+                            <div className="flex gap-4 justify-center mb-16">
+                                <button onClick={() => setCurrentView('builder')} className="bg-blue-500 hover:bg-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition">
+                                    Build Your Agent →
+                                </button>
+                                <button className="border-2 border-slate-600 hover:border-slate-500 px-8 py-4 rounded-lg font-semibold text-lg transition">
+                                    Watch Demo
+                                </button>
+                            </div>
+
+                            <div className="flex gap-8 justify-center items-center text-slate-400">
+                                <span className="text-sm">Works with:</span>
+                                <div className="flex gap-6">
+                                    <span>📱 Instagram</span>
+                                    <span>💬 Facebook</span>
+                                    <span>📲 WhatsApp</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Problem vs Solution */}
+                        <section className="bg-slate-800/50 py-20" id="features">
+                            <div className="max-w-6xl mx-auto px-6">
+                                <h2 className="text-4xl font-bold text-center mb-4">The Problem with Traditional Chatbots</h2>
+                                <p className="text-center text-slate-300 mb-12 text-lg">
+                                    Scripted bots feel robotic, break easily, and lose customers. ChatFlow AI agents feel human.
+                                </p>
+
+                                {/* Comparison Tabs */}
+                                <div className="flex gap-4 justify-center mb-8">
+                                    <button
+                                        onClick={() => setActiveTab('scripted')}
+                                        className={`px-6 py-3 rounded-lg font-semibold transition ${
+                                            activeTab === 'scripted' 
+                                                ? 'bg-red-500/20 border-2 border-red-500 text-red-400' 
+                                                : 'bg-slate-700 text-slate-400'
+                                        }`}
+                                    >
+                                        ❌ Scripted Chatbot (ManyChat)
+                                    </button>
+                                    <button
+                                        onClick={() => setActiveTab('ai')}
+                                        className={`px-6 py-3 rounded-lg font-semibold transition ${
+                                            activeTab === 'ai' 
+                                                ? 'bg-blue-500/20 border-2 border-blue-500 text-blue-400' 
+                                                : 'bg-slate-700 text-slate-400'
+                                        }`}
+                                    >
+                                        ✅ ChatFlow AI Agent
+                                    </button>
+                                </div>
+
+                                {/* Comparison Content */}
+                                <div className="bg-slate-900 rounded-xl p-8 border border-slate-700">
+                                    {activeTab === 'scripted' ? (
+                                        <div className="space-y-4">
+                                            <div className="flex items-start gap-3">
+                                                <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0">
+                                                    🤖
+                                                </div>
+                                                <div className="flex-1">
+                                                    <div className="bg-slate-800 rounded-lg p-4">
+                                                        <p className="text-slate-300">Hi! I'm a bot. Click a button to continue:</p>
+                                                        <div className="mt-3 space-y-2">
+                                                            <button className="w-full bg-slate-700 p-2 rounded text-sm text-left">🛍️ Shop Now</button>
+                                                            <button className="w-full bg-slate-700 p-2 rounded text-sm text-left">📞 Contact Support</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-start gap-3 justify-end">
+                                                <div className="bg-blue-600 rounded-lg p-4 max-w-md">
+                                                    <p>Do you ship to Canada?</p>
+                                                </div>
+                                                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
+                                                    👤
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-start gap-3">
+                                                <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0">
+                                                    🤖
+                                                </div>
+                                                <div className="bg-slate-800 rounded-lg p-4 max-w-md">
+                                                    <p className="text-slate-300">I didn't understand that. Please click a button:</p>
+                                                </div>
+                                            </div>
+
+                                            <p className="text-center text-red-400 font-semibold mt-6">
+                                                ❌ Breaks on unexpected questions • Feels robotic • Loses customers
+                                            </p>
+                                        </div>
+                                    ) : (
+                                        <div className="space-y-4">
+                                            <div className="flex items-start gap-3">
+                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+                                                    ✨
+                                                </div>
+                                                <div className="bg-slate-800 rounded-lg p-4 max-w-md">
+                                                    <p className="text-slate-300">Hey! Thanks for reaching out. I'm here to help with any questions. What can I help you with today?</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-start gap-3 justify-end">
+                                                <div className="bg-blue-600 rounded-lg p-4 max-w-md">
+                                                    <p>Do you ship to Canada?</p>
+                                                </div>
+                                                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
+                                                    👤
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-start gap-3">
+                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+                                                    ✨
+                                                </div>
+                                                <div className="bg-slate-800 rounded-lg p-4 max-w-md">
+                                                    <p className="text-slate-300">Yes! We ship to Canada. Standard shipping takes 5-7 business days and costs $12. Would you like to place an order?</p>
+                                                </div>
+                                            </div>
+
+                                            <p className="text-center text-green-400 font-semibold mt-6">
+                                                ✅ Understands intent • Natural conversation • Builds trust & closes sales
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Pricing */}
+                        <section id="pricing" className="max-w-7xl mx-auto px-6 py-20">
+                            <h2 className="text-4xl font-bold text-center mb-4">Simple, Scalable Pricing</h2>
+                            <p className="text-center text-slate-300 mb-16 text-lg">Start free, scale as you grow</p>
+
+                            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                                <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
+                                    <h3 className="text-2xl font-bold mb-2">Starter</h3>
+                                    <p className="text-slate-400 mb-6">Perfect for testing</p>
+                                    <div className="mb-6">
+                                        <span className="text-4xl font-bold">$49</span>
+                                        <span className="text-slate-400">/month</span>
+                                    </div>
+                                    <button onClick={() => setCurrentView('builder')} className="w-full border-2 border-slate-600 hover:border-slate-500 py-3 rounded-lg font-semibold transition">
+                                        Start Free Trial
+                                    </button>
+                                </div>
+
+                                <div className="bg-gradient-to-br from-blue-500/10 to-purple-500/10 border-2 border-blue-500 rounded-xl p-8">
+                                    <h3 className="text-2xl font-bold mb-2">Professional</h3>
+                                    <p className="text-slate-400 mb-6">For growing businesses</p>
+                                    <div className="mb-6">
+                                        <span className="text-4xl font-bold">$149</span>
+                                        <span className="text-slate-400">/month</span>
+                                    </div>
+                                    <button onClick={() => setCurrentView('builder')} className="w-full bg-blue-500 hover:bg-blue-600 py-3 rounded-lg font-semibold transition">
+                                        Start Free Trial
+                                    </button>
+                                </div>
+
+                                <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
+                                    <h3 className="text-2xl font-bold mb-2">Enterprise</h3>
+                                    <p className="text-slate-400 mb-6">Custom solutions</p>
+                                    <div className="mb-6">
+                                        <span className="text-4xl font-bold">Custom</span>
+                                    </div>
+                                    <button className="w-full border-2 border-slate-600 hover:border-slate-500 py-3 rounded-lg font-semibold transition">
+                                        Contact Sales
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* CTA */}
+                        <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-20">
+                            <div className="max-w-4xl mx-auto px-6 text-center">
+                                <h2 className="text-5xl font-bold mb-6">Ready to Replace Your Chatbots?</h2>
+                                <p className="text-xl mb-10 text-blue-100">
+                                    Join businesses using AI agents that actually feel human and drive real results.
+                                </p>
+                                <button onClick={() => setCurrentView('builder')} className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-lg font-semibold text-lg transition">
+                                    Start Free Trial →
+                                </button>
+                            </div>
+                        </section>
+
+                        {/* Footer */}
+                        <footer className="bg-slate-900 border-t border-slate-800 py-12">
+                            <div className="max-w-7xl mx-auto px-6 text-center text-slate-400">
+                                <p>© 2025 ChatFlow AI. All rights reserved.</p>
+                            </div>
+                        </footer>
+                    </div>
+                );
+            }
+
+            // Builder view (simplified)
+            return (
+                <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white">
+                    <nav className="border-b border-slate-700/50 bg-slate-900/50">
+                        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                            <div className="flex items-center gap-2 cursor-pointer" onClick={() => setCurrentView('landing')}>
+                                <div className="w-8 h-8 bg-blue-400 rounded"></div>
+                                <span className="text-2xl font-bold">ChatFlow AI</span>
+                            </div>
+                            <button onClick={() => setCurrentView('landing')} className="text-slate-400 hover:text-white transition">
+                                Exit Builder
+                            </button>
+                        </div>
+                    </nav>
+
+                    <div className="max-w-4xl mx-auto px-6 py-20 text-center">
+                        <h1 className="text-5xl font-bold mb-6">Build Your AI Agent</h1>
+                        <p className="text-xl text-slate-300 mb-12">Coming soon! This is the 5-step agent builder interface.</p>
+                        <button onClick={() => setCurrentView('landing')} className="bg-blue-500 hover:bg-blue-600 px-8 py-3 rounded-lg font-semibold transition">
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ChatFlowApp />);
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</body>
+</html>
